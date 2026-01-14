@@ -15,6 +15,7 @@ pipeline {
 
         stage('CI - Syntax Check') {
             steps {
+                sh 'whoami'
                 sh 'ansible-playbook --syntax-check ansible/playbooks/users.yml'
             }
         }
