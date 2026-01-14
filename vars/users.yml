@@ -1,0 +1,6 @@
+users:
+  - name: dev1
+    groups: wheel
+  - name: qa1
+    groups: qa
+

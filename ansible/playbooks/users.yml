@@ -1,0 +1,9 @@
+- name: User onboarding
+  hosts: lab
+  become: yes
+  vars_files:
+    - ../../vars/users.yml
+
+  roles:
+    - ../roles/users
+

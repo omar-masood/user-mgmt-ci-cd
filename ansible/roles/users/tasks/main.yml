@@ -1,0 +1,23 @@
+- name: Ensure groups exist
+  group:
+    name: "{{ item.groups }}"
+    state: present
+  loop: "{{ users }}"
+
+- name: Create users
+  user:
+    name: "{{ item.name }}"
+    groups: "{{ item.groups }}"
+    append: yes
+    state: present
+  loop: "{{ users }}"
+
+- name: Create project directory
+  file:
+    path: "/home/{{ item.name }}/projects"
+    state: directory
+    owner: "{{ item.name }}"
+    group: "{{ item.groups }}"
+    mode: '0755'
+  loop: "{{ users }}"
+
